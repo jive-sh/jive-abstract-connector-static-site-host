@@ -4,7 +4,6 @@ import { defineProvider, defineResourceType, segmentedId, type ProviderComponent
 const ownerId = segmentedId({ parts: [{ name: "owner", allowed: /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/ }], ignoresCase: true, reach: "owner" });
 const siteId = segmentedId({ parts: [{ name: "owner", allowed: /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/ }, { name: "name", allowed: /^(?!\.{1,2}$)[A-Za-z0-9._-]{1,100}$/ }], ignoresCase: true, reach: "owner" });
 
-const refused = v.object({ status: v.literal("refused"), reason: v.string() });
 const missing = v.object({ status: v.literal("missing") });
 
 /**
@@ -34,7 +33,7 @@ export const staticSiteHost = defineProvider({
         /** Publishes the built site in the gzipped tar at `archiveUrl`, its root the site's root. */
         publish: {
           args: { archiveUrl: v.string(), message: v.string() },
-          returns: v.union(v.object({ status: v.literal("published"), revision: v.string() }), missing, refused),
+          returns: v.union(v.object({ status: v.literal("published"), revision: v.string() }), missing),
           requires: "publish",
         },
         /** Whether a published revision is being served yet. */
@@ -45,7 +44,6 @@ export const staticSiteHost = defineProvider({
             v.object({ status: v.literal("served") }),
             v.object({ status: v.literal("failed"), reason: v.string() }),
             missing,
-            refused,
           ),
           requires: "publish",
         },

@@ -3,7 +3,7 @@
   "license": "MIT",
   "name": "jive-abstract-connector-static-site-host",
   "description": "The Jive abstract for static site hosts: sites. A connector of one is a Convex component exposing the functions this contract names.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "peerDependencies": {
     "convex": "^1.48.0",
